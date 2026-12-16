@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Friends</title>
+  <meta name="description" content="A friendly directory of the people who make life better. Search by name or bio.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%8B%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f5f3ff;
+      --surface: #ffffff;
+      --text: #1e1b4b;
+      --muted: #4b5563;
+      --border: #ddd6fe;
+      --accent: #4f46e5;
+      --accent-dark: #3730a3;
+      --shadow: 0 1px 3px rgba(30, 27, 75, 0.08), 0 4px 12px rgba(30, 27, 75, 0.06);
+      --shadow-hover: 0 8px 24px rgba(79, 70, 229, 0.22);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14123a;
+        --surface: #1e1b4b;
+        --text: #f5f3ff;
+        --muted: #c4c1e6;
+        --border: #3b3796;
+        --accent: #a5b4fc;
+        --accent-dark: #c7d2fe;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #4338ca 0%, #7c3aed 50%, #be185d 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 3.5rem 1.25rem 4.5rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 36rem;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+    }
+
+    main {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .search-panel {
+      max-width: 32rem;
+      margin: -2.25rem auto 1.5rem;
