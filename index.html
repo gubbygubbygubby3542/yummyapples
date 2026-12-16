@@ -1,80 +1,78 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Friends</title>
-  <meta name="description" content="A friendly directory of the people who make life better. Search by name or bio.">
-  <meta name="theme-color" content="#4f46e5">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%8B%3C/text%3E%3C/svg%3E">
-  <style>
-    :root {
-      --bg: #f5f3ff;
-      --surface: #ffffff;
-      --text: #1e1b4b;
-      --muted: #4b5563;
-      --border: #ddd6fe;
-      --accent: #4f46e5;
-      --accent-dark: #3730a3;
-      --shadow: 0 1px 3px rgba(30, 27, 75, 0.08), 0 4px 12px rgba(30, 27, 75, 0.06);
-      --shadow-hover: 0 8px 24px rgba(79, 70, 229, 0.22);
-      --radius: 18px;
-    }
+    /* =====================================================================
+       YOUR FRIENDS LIST  ←  EDIT THIS PART
+       ---------------------------------------------------------------------
+       Every entry below is a FICTIONAL sample, not a real person.
+       To use your own friends:
+         1. Replace the sample entries with your real friends.
+         2. Add more by copying a line and changing the values.
+         3. Remove `sample: true` from each entry (it only controls the
+            yellow "Sample" badge).
+       Fields:
+         name   (required) the friend's name; initials are made from it
+         bio    (required) a short description
+         color  (optional) a number 0 to 5 to pick the avatar color;
+                if you leave it out, colors rotate automatically
+       ===================================================================== */
+    const friends = [
+      { name: "Avery Example",      bio: "Sample bio: Weekend hiker who always packs too many snacks.", color: 0, sample: true },
+      { name: "Jordan Placeholder", bio: "Sample bio: Board game champion and unofficial rules lawyer.", color: 1, sample: true },
+      { name: "Riley Sample",       bio: "Sample bio: Bakes a mean sourdough and loves sharing the loaf.", color: 2, sample: true },
+      { name: "Casey Demo",         bio: "Sample bio: Amateur photographer chasing the perfect sunset.", color: 3, sample: true },
+      { name: "Morgan Test",        bio: "Sample bio: Plays guitar, writes songs, and tells great stories.", color: 4, sample: true },
+      { name: "Taylor Mockup",      bio: "Sample bio: Plant parent with a living room that is basically a jungle.", color: 5, sample: true },
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #14123a;
-        --surface: #1e1b4b;
-        --text: #f5f3ff;
-        --muted: #c4c1e6;
-        --border: #3b3796;
-        --accent: #a5b4fc;
-        --accent-dark: #c7d2fe;
-        --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-        --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
-      }
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
-      color: var(--text);
-      background: var(--bg);
-      min-height: 100vh;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #4338ca 0%, #7c3aed 50%, #be185d 100%);
-      color: #ffffff;
-      text-align: center;
-      padding: 3.5rem 1.25rem 4.5rem;
-    }
-
-    .hero h1 {
-      margin: 0 0 0.75rem;
-      font-size: clamp(2rem, 6vw, 3.25rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      margin: 0 auto;
-      max-width: 36rem;
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-    }
-
-    main {
-      max-width: 72rem;
-      margin: 0 auto;
-      padding: 0 1.25rem 3rem;
-    }
-
-    .search-panel {
-      max-width: 32rem;
-      margin: -2.25rem auto 1.5rem;
+      /* ---- 50 imaginary friends ---- */
+      { name: "Odalys Fennimore",   bio: "Imaginary: Keeps a ledger of every umbrella she has ever lent out. Owed: 41.", color: 0, sample: true },
+      { name: "Bartholomew Quill",  bio: "Imaginary: Writes thank-you notes to appliances that survive a full year.", color: 1, sample: true },
+      { name: "Junebug Okafor",     bio: "Imaginary: Can identify any bird by its snooze-button tone.", color: 2, sample: true },
+      { name: "Lucian Marsh",       bio: "Imaginary: Collects the first page of unfinished novels from thrift stores.", color: 3, sample: true },
+      { name: "Priya Ventnor",      bio: "Imaginary: Rates every staircase she climbs on creakiness and character.", color: 4, sample: true },
+      { name: "Dmitri Albright",    bio: "Imaginary: Amateur cloud cartographer with a 600-page atlas of Tuesdays.", color: 5, sample: true },
+      { name: "Wren Castellanos",   bio: "Imaginary: Learns one word of every language, then uses it at the worst moment.", color: 0, sample: true },
+      { name: "Ignatius Boone",     bio: "Imaginary: Believes every soup has a favorite spoon and tests accordingly.", color: 1, sample: true },
+      { name: "Maeve Lindqvist",    bio: "Imaginary: Runs a one-person lost-and-found for single gloves.", color: 2, sample: true },
+      { name: "Tobias Nakamura",    bio: "Imaginary: Restores broken pocket watches and gives them new personalities.", color: 3, sample: true },
+      { name: "Saoirse Delacroix",  bio: "Imaginary: Hums the theme song of whatever room she enters.", color: 4, sample: true },
+      { name: "Fitzgerald Oyelaran", bio: "Imaginary: Competitive paper-airplane engineer, indoor records only.", color: 5, sample: true },
+      { name: "Clementine Voss",    bio: "Imaginary: Names every houseplant after a minor Shakespeare character.", color: 0, sample: true },
+      { name: "Hamish Torres",      bio: "Imaginary: Has strong, well-researched opinions about doorknobs.", color: 1, sample: true },
+      { name: "Anneliese Park",     bio: "Imaginary: Brews a different tea for every kind of weather, including fog.", color: 2, sample: true },
+      { name: "Rafferty Singh",     bio: "Imaginary: Sketches the dogs of strangers and mails them the drawings.", color: 3, sample: true },
+      { name: "Isadora Kwame",      bio: "Imaginary: Hosts dinner parties where the only rule is no phones and no pants-on-fire stories.", color: 4, sample: true },
+      { name: "Leopold Bisset",     bio: "Imaginary: Time-trials elevators and posts the leaderboard in lobbies.", color: 5, sample: true },
+      { name: "Marisol Thackeray",  bio: "Imaginary: Translates her cat's opinions into formal memos.", color: 0, sample: true },
+      { name: "Evander Lopez",      bio: "Imaginary: Knows the best bench in every city he has ever visited.", color: 1, sample: true },
+      { name: "Philippa Anand",     bio: "Imaginary: Keeps bees, a vinyl collection, and a surprisingly fierce croquet record.", color: 2, sample: true },
+      { name: "Cormac Ibarra",      bio: "Imaginary: Can fold a fitted sheet and will not be taking questions.", color: 3, sample: true },
+      { name: "Temperance Wu",      bio: "Imaginary: Runs a tiny library inside an old phone booth.", color: 4, sample: true },
+      { name: "Barnaby Achterberg", bio: "Imaginary: Annotates the margins of IKEA manuals with philosophy.", color: 5, sample: true },
+      { name: "Zora Whitlock",      bio: "Imaginary: Chases the golden hour with a thermos and a tripod named Gary.", color: 0, sample: true },
+      { name: "Lorcan Dube",        bio: "Imaginary: Plays chess against himself and loses with dignity.", color: 1, sample: true },
+      { name: "Henrietta Osei",     bio: "Imaginary: Grows tomatoes so large the neighbors have started naming them.", color: 2, sample: true },
+      { name: "Casimir Reyes",      bio: "Imaginary: Is always the person who knows a guy for exactly the thing you need.", color: 3, sample: true },
+      { name: "Nell Ashworth",      bio: "Imaginary: Reviews public fountains with a five-splash rating system.", color: 4, sample: true },
+      { name: "Augustin Mbeki",     bio: "Imaginary: Tells the same joke every year at midnight and it keeps getting better.", color: 5, sample: true },
+      { name: "Linnea Faulkner",    bio: "Imaginary: Knits sweaters for statues and has never been asked to stop.", color: 0, sample: true },
+      { name: "Ptolemy Grant",      bio: "Imaginary: Navigates entirely by landmark: turn left at the suspicious bakery.", color: 1, sample: true },
+      { name: "Odette Banerjee",    bio: "Imaginary: Has a flawless memory for birthdays and a terrible one for keys.", color: 2, sample: true },
+      { name: "Silas Montgomery",   bio: "Imaginary: Builds elaborate dominoes setups that only run once, on purpose.", color: 3, sample: true },
+      { name: "Thea Rasmussen",     bio: "Imaginary: Swims every morning and gives the lake a daily weather report.", color: 4, sample: true },
+      { name: "Gideon Alvarez",     bio: "Imaginary: Reads recipes aloud like bedtime stories before ignoring them.", color: 5, sample: true },
+      { name: "Rosalind Chukwu",    bio: "Imaginary: Never loses at charades and refuses to explain how.", color: 0, sample: true },
+      { name: "Emmerich Doyle",     bio: "Imaginary: Repairs bicycles for free as long as you tell him where you rode.", color: 1, sample: true },
+      { name: "Seraphina Kovac",    bio: "Imaginary: Collects postcards from places that no longer exist.", color: 2, sample: true },
+      { name: "Alistair Nkemelu",   bio: "Imaginary: Teaches pigeons nothing, but is very patient about it.", color: 3, sample: true },
+      { name: "Bettina Yamada",     bio: "Imaginary: Keeps a jar of good-day pebbles, one per good day.", color: 4, sample: true },
+      { name: "Cassius Pemberton",  bio: "Imaginary: Gives surprisingly useful speeches at very small gatherings.", color: 5, sample: true },
+      { name: "Marguerite Salazar", bio: "Imaginary: Turns leftovers into a fancy dinner and calls it improv.", color: 0, sample: true },
+      { name: "Ulysses Brandt",     bio: "Imaginary: Takes the long way home on purpose, every single time.", color: 1, sample: true },
+      { name: "Philomena Adeyemi",  bio: "Imaginary: Writes limericks about the weather and sends them to meteorologists.", color: 2, sample: true },
+      { name: "Desmond Rourke",     bio: "Imaginary: Has never once been late, and is quietly proud of the spreadsheet.", color: 3, sample: true },
+      { name: "Ingrid Castañeda",   bio: "Imaginary: Reorganizes everyone's bookshelf by color, then by mood.", color: 4, sample: true },
+      { name: "Fabian Oduya",       bio: "Imaginary: Remembers the exact song that was playing at every important moment.", color: 5, sample: true },
+      { name: "Winifred Larkspur",  bio: "Imaginary: Walks a rescued tortoise named Admiral, slowly and with great ceremony.", color: 0, sample: true },
+      { name: "Anselm Petrov",      bio: "Imaginary: Is the reason the group chat has a pinned message about snacks.", color: 1, sample: true },
+      { name: "Calliope Njoroge",   bio: "Imaginary: Draws a tiny map of every meal she enjoys.", color: 2, sample: true },
+      { name: "Evelyn Strand",      bio: "Imaginary: Keeps a perfectly calm face during the scariest board game moments.", color: 3, sample: true }
+    ];
+    /* ===================== END OF FRIENDS LIST ===================== */
